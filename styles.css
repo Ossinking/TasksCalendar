@@ -1,8 +1,94 @@
-/*
+/* Layout Grid */
+.task-dashboard-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    /* Sidebar width | Calendar width */
+    height: 100%;
+    width: 100%;
+    gap: 10px;
+    background-color: var(--background-primary);
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+/* Sidebar Styles */
+.task-sidebar {
+    background-color: var(--background-secondary);
+    padding: 15px;
+    border-right: 1px solid var(--background-modifier-border);
+    overflow-y: auto;
+    border-radius: 0 8px 8px 0;
+}
 
-If your plugin does not need CSS, delete this file.
+.task-sidebar h3 {
+    margin-top: 0;
+    color: var(--text-muted);
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
 
-*/
+/* Draggable Items in Sidebar */
+.backlog-item {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background-color: var(--interactive-normal);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    cursor: grab;
+    font-size: 0.9rem;
+    color: var(--text-normal);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.backlog-item:hover {
+    background-color: var(--interactive-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Calendar Area */
+.task-calendar-wrapper {
+    padding: 10px;
+    background-color: var(--background-primary);
+}
+
+/* Calendar Event Styling */
+.fc-event {
+    border: none !important;
+    border-radius: 4px;
+    padding: 2px 4px;
+    font-size: 0.85em;
+    cursor: pointer;
+}
+
+.task-pending {
+    background-color: var(--interactive-accent) !important;
+    color: var(--text-on-accent) !important;
+}
+
+.task-completed {
+    background-color: var(--background-modifier-form-field) !important;
+    color: var(--text-muted) !important;
+    text-decoration: line-through;
+}
+
+/* FullCalendar Header Overrides to match Obsidian */
+.fc-toolbar-title {
+    font-size: 1.2em !important;
+    color: var(--text-normal);
+}
+
+.fc-button-primary {
+    background-color: var(--interactive-normal) !important;
+    border-color: var(--background-modifier-border) !important;
+    color: var(--text-normal) !important;
+}
+
+.fc-button-primary:hover {
+    background-color: var(--interactive-hover) !important;
+}
+
+.fc-button-active {
+    background-color: var(--interactive-accent) !important;
+    color: var(--text-on-accent) !important;
+}
