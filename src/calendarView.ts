@@ -3,7 +3,7 @@ import { Calendar } from '@fullcalendar/core';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import listPlugin from '@fullcalendar/list';
-import interactionPlugin, { Draggable } from '@fullcalendar/interaction'; // <--- Update this line
+import interactionPlugin, { Draggable } from '@fullcalendar/interaction';
 import { TFile, Vault, ItemView, WorkspaceLeaf } from "obsidian";
 
 export const CALENDAR_VIEW_TYPE = "task-calendar-view";
@@ -100,6 +100,7 @@ export class CalendarView extends ItemView {
         this.calendar = new Calendar(calendarEl, {
             plugins: [dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin],
             initialView: 'dayGridMonth',
+            themeSystem: 'bootstrap5',
             editable: true,
             droppable: true,
             headerToolbar: {
