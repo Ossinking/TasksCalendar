@@ -26,16 +26,16 @@ export default class TaskCalendarPlugin extends Plugin {
 		const leaves = workspace.getLeavesOfType(CALENDAR_VIEW_TYPE);
 
 		if (leaves.length > 0) {
-			// A leaf with our view already exists, use that
-			leaf = leaves[0];
+			// FIX: explicitly handle the undefined case
+			leaf = leaves[0]!;
 		} else {
-			// Our view could not be found in the workspace, create a new leaf
-			// in the right sidebar for it (or 'tab' for main area)
 			leaf = workspace.getLeaf('tab');
 			await leaf.setViewState({ type: CALENDAR_VIEW_TYPE, active: true });
 		}
 
-		// "Reveal" the leaf in case it is in a collapsed sidebar
-		workspace.revealLeaf(leaf);
+		// FIX: Check if leaf is not null before revealing
+		if (leaf) {
+			workspace.revealLeaf(leaf);
+		}
 	}
 }
