@@ -1,9 +1,9 @@
 {
-	"id": "obsidian-tasks-calendar",
-	"name": "Tasks Calendar",
+	"id": "obsidian-tasks-dashboard",
+	"name": "Tasks Dashboard",
 	"version": "1.0.0",
 	"minAppVersion": "0.15.0",
-	"description": "Demonstrates some of the capabilities of the Obsidian API.",
+	"description": "A dashboard to visualize and manage your tasks within Obsidian.",
 	"author": "Obsidian",
 	"authorUrl": "https://obsidian.md",
 	"fundingUrl": "https://obsidian.md/pricing",

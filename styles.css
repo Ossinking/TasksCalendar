@@ -1,10 +1,12 @@
-/* --- 3-Column Layout --- */
+/* --- Main Layout --- */
 .task-dashboard-layout {
     display: grid;
-    grid-template-columns: 200px 300px 1fr; /* Projects | Timeline | Calendar */
+    /* Desktop: 3 Columns */
+    grid-template-columns: 200px 320px 1fr; 
+    grid-template-rows: 1fr;
     height: 100%;
     width: 100%;
-    overflow: hidden;
+    overflow: hidden; /* Hide outer scrollbar on desktop */
     background-color: var(--background-primary);
 }
 
@@ -13,7 +15,8 @@
     background-color: var(--background-secondary);
     border-right: 1px solid var(--background-modifier-border);
     padding: 10px;
-    overflow-y: auto;
+    overflow-y: auto; /* Scroll internally */
+    min-height: 0;    /* Fix for Flex/Grid overflow */
 }
 
 .project-sidebar h3 {
@@ -21,6 +24,7 @@
     font-size: 0.9em;
     text-transform: uppercase;
     color: var(--text-muted);
+    letter-spacing: 0.05em;
 }
 
 .project-item {
@@ -30,8 +34,8 @@
     cursor: pointer;
     font-size: 0.9rem;
     color: var(--text-normal);
-    border-left: 4px solid transparent; /* Colored by JS later */
-    transition: background 0.2s;
+    border-left: 4px solid transparent; 
+    transition: background 0.2s, transform 0.1s;
 }
 
 .project-item:hover {
@@ -41,6 +45,7 @@
 .project-item.active {
     background-color: var(--interactive-accent);
     color: var(--text-on-accent);
+    font-weight: 500;
 }
 
 /* --- Column 2: Timeline --- */
@@ -49,6 +54,8 @@
     flex-direction: column;
     border-right: 1px solid var(--background-modifier-border);
     background-color: var(--background-primary);
+    overflow: hidden; 
+    min-height: 0;
 }
 
 .timeline-header {
@@ -61,23 +68,29 @@
 }
 
 .timeline-btn {
-    padding: 4px 8px;
+    padding: 4px 10px;
     background: var(--interactive-accent);
-    color: white;
+    color: var(--text-on-accent);
     border: none;
     border-radius: 4px;
     cursor: pointer;
     font-size: 0.8em;
+    font-weight: 600;
+}
+
+.timeline-btn:hover {
+    opacity: 0.9;
 }
 
 .timeline-content {
     flex: 1;
-    overflow-y: auto;
+    overflow-y: auto; /* Scroll internally */
+    min-height: 0;
     padding: 20px;
     position: relative;
 }
 
-/* The Vertical Line */
+/* Timeline Visuals */
 .timeline-line-track {
     position: absolute;
     left: 20px;
@@ -88,50 +101,36 @@
     z-index: 0;
 }
 
-/* Task Cards in Timeline */
 .timeline-card {
     position: relative;
-    margin-left: 30px; /* Space for line */
-    margin-bottom: 25px; /* Space for arrow */
-    padding: 10px;
+    margin-left: 30px; 
+    margin-bottom: 25px; 
+    padding: 12px;
     background: var(--interactive-normal);
     border: 1px solid var(--background-modifier-border);
-    border-radius: 6px;
+    border-radius: 8px;
     z-index: 1;
     cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.2s;
 }
 
 .timeline-card:hover {
     border-color: var(--interactive-accent);
-    transform: translateX(2px);
-    transition: all 0.2s;
+    transform: translateX(3px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
 }
 
-/* The Dot on the Line */
 .timeline-dot {
     position: absolute;
-    left: -36px; /* Align with line */
-    top: 15px;
+    left: -37px; 
+    top: 18px;
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    border: 2px solid var(--background-primary);
+    border: 3px solid var(--background-primary);
     z-index: 2;
-}
-
-/* The Arrow connecting cards */
-.timeline-card::after {
-    content: '↓';
-    position: absolute;
-    bottom: -28px;
-    left: -15px; /* Align with line */
-    color: var(--text-muted);
-    font-weight: bold;
-    z-index: 2;
-}
-.timeline-card:last-child::after {
-    display: none; /* No arrow after last item */
+    box-shadow: 0 0 0 1px var(--background-modifier-border);
 }
 
 .timeline-meta {
@@ -139,20 +138,195 @@
     justify-content: space-between;
     font-size: 0.75em;
     color: var(--text-muted);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-weight: 600;
 }
 
-/* --- Column 3: Calendar Overrides --- */
+.timeline-controls {
+    padding: 8px 15px;
+    background-color: var(--background-primary);
+    border-bottom: 1px solid var(--background-modifier-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8em;
+    color: var(--text-muted);
+}
+
+.timeline-controls label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+/* --- Timeline Grouping --- */
+.timeline-group {
+    margin-bottom: 20px;
+}
+
+.timeline-group-header {
+    position: sticky;
+    top: 0;
+    background-color: var(--background-primary); /* Covers content when scrolling */
+    padding: 8px 0 8px 35px; /* Indent to align with text, not dots */
+    font-size: 0.85em;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    z-index: 10;
+    border-bottom: 1px dashed var(--background-modifier-border);
+    margin-bottom: 10px;
+}
+
+/* Adjust the line track to sit behind headers */
+.timeline-line-track {
+    top: 0; 
+    bottom: 0;
+    /* ensure line goes through the whole group */
+}
+
+/* --- Column 3: Calendar --- */
 .task-calendar-wrapper {
     overflow: hidden;
     padding: 10px;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Distinct Completed Tasks */
+.task-calendar-container {
+    flex: 1;
+    min-height: 0;
+}
+
 .task-completed {
-    opacity: 0.5;
+    opacity: 0.6;
     text-decoration: line-through;
     filter: grayscale(100%);
+}
+
+/* --- RESPONSIVE BREAKPOINT (Mobile/Tablet) --- */
+@media (max-width: 900px) {
+    .task-dashboard-layout {
+        /* Switch to Single Column Stack */
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto; /* Enable vertical scrolling for the whole page */
+    }
+
+    /* 1. Projects: Horizontal Scroll or Compact Box */
+    .project-sidebar {
+        flex: 0 0 auto; /* Don't grow, size to content */
+        max-height: 150px; /* Limit height */
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid var(--background-modifier-border);
+        display: flex;
+        flex-wrap: wrap; /* Allow items to wrap into rows */
+        gap: 5px;
+        padding: 10px;
+    }
+    
+    .project-item {
+        /* Make items look like buttons/chips on mobile */
+        margin-bottom: 0;
+        background-color: var(--interactive-normal);
+        border: 1px solid var(--background-modifier-border);
+        border-left-width: 4px;
+    }
+
+    /* 2. Timeline: Compact Height */
+    .timeline-panel {
+        flex: 0 0 350px; /* Fixed height for timeline section */
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid var(--background-modifier-border);
+    }
+
+    /* 3. Calendar: Big area at bottom */
+    .task-calendar-wrapper {
+        flex: 1 0 600px; /* Minimum 600px height so it's usable */
+        width: 100%;
+    }
+}
+
+/* --- Timeline & Tab Styles --- */
+.timeline-header {
+    background-color: var(--background-secondary);
+    border-bottom: 1px solid var(--background-modifier-border);
+    padding: 0; /* Remove padding to fit tabs */
+    display: flex;
+    flex-direction: column;
+}
+
+/* The Tab Bar */
+.timeline-tab-bar {
+    display: flex;
+    width: 100%;
+}
+
+.timeline-tab {
+    flex: 1;
+    padding: 10px 5px;
+    text-align: center;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+
+.timeline-tab:hover {
+    background-color: var(--background-modifier-hover);
+    color: var(--text-normal);
+}
+
+.timeline-tab.active {
+    color: var(--interactive-accent);
+    border-bottom-color: var(--interactive-accent);
+}
+
+/* The Actions Toolbar (below tabs) */
+.timeline-toolbar {
+    padding: 10px 15px;
+    display: flex;
+    justify-content: flex-end;
+    border-bottom: 1px solid var(--background-modifier-border);
+    background-color: var(--background-primary);
+}
+
+/* Items in the Backlog/Overdue lists */
+.backlog-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    cursor: grab; /* Indicates draggable */
+    font-size: 0.85rem;
+    color: var(--text-normal);
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.backlog-item:hover {
+    border-color: var(--interactive-accent);
+    transform: translateY(-1px);
+}
+
+.backlog-item::after {
+    /* Drag Handle icon visual */
+    content: '⋮⋮'; 
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    opacity: 0.5;
+    letter-spacing: -2px;
 }
